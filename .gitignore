@@ -1,0 +1,27 @@
+# .NET
+bin/
+obj/
+TestResults/
+*.user
+*.suo
+
+# SQLite local e uploads de desenvolvimento
+*.db
+*.db-shm
+*.db-wal
+src/Ranks.Api/wwwroot/uploads/*
+!src/Ranks.Api/wwwroot/uploads/.gitkeep
+
+# Frontend (Node / Vite)
+node_modules/
+src/Ranks.Web/dist/
+.env
+.env.local
+.env.*.local
+
+# IDEs e Sistema Operacional
+.vs/
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

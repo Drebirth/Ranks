@@ -1,0 +1,182 @@
+<!DOCTYPE html><html lang="pt-BR" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Entrar — Ranks</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'gold': '#F59E0B',
+        'on-gold': '#161C23',
+        'silver': '#CBD5E1',
+        'on-silver': '#161C23',
+        'bronze': '#E08E45',
+        'on-bronze': '#161C23',
+        'warning': '#F59E0B',
+        'on-warning': '#161C23',
+        'warning-container': '#3B2606',
+        'on-warning-container': '#FDE68A',
+        'success': '#4EDEA3',
+        'on-success': '#003824',
+        'dark-primary': '#FFB4AB',
+        'dark-on-primary': '#690004',
+        'dark-primary-container': '#FF6154',
+        'dark-on-primary-container': '#410002',
+        'dark-secondary': '#FFB4AB',
+        'dark-on-secondary': '#5B1A15',
+        'dark-secondary-container': '#7B322B',
+        'dark-on-secondary-container': '#FFDAD5',
+        'dark-tertiary': '#4EDEA3',
+        'dark-on-tertiary': '#003824',
+        'dark-tertiary-container': '#00AB76',
+        'dark-on-tertiary-container': '#002113',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0E141A',
+        'dark-on-background': '#DDE3EC',
+        'dark-surface': '#0E141A',
+        'dark-surface-dim': '#090F15',
+        'dark-surface-bright': '#343A41',
+        'dark-surface-container-lowest': '#090F15',
+        'dark-surface-container-low': '#161C23',
+        'dark-surface-container': '#1A2027',
+        'dark-surface-container-high': '#242A32',
+        'dark-surface-container-highest': '#2F353D',
+        'dark-on-surface': '#DDE3EC',
+        'dark-surface-variant': '#2F353D',
+        'dark-on-surface-variant': '#A6ACB5',
+        'dark-outline': '#787E85',
+        'dark-outline-variant': '#2F353D',
+        'dark-inverse-surface': '#DDE3EC',
+        'dark-inverse-on-surface': '#161C23',
+        'dark-inverse-primary': '#B22A24',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Crimson Pro"', 'sans-serif'],
+        'headline': ['"Commissioner"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '52px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['36px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-lg': ['18px', { lineHeight: '22px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@600;700&amp;family=Commissioner:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body min-h-[1024px] flex flex-col items-center justify-center px-4 py-12" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <main class="w-full max-w-md flex flex-col gap-6">
+    <!-- Brand Mark -->
+    <a href="../home-explorar/HomeExplorar.html" class="flex items-center justify-center gap-2.5 self-center">
+      <span class="w-9 h-9 rounded bg-dark-primary-container text-dark-on-primary-container flex items-center justify-center">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">leaderboard</span>
+      </span>
+      <span data-design-text-token="display-md" class="font-display text-display-md-mobile text-dark-on-surface tracking-tight">Ranks</span>
+    </a>
+
+    <!-- Centered Login Card -->
+    <section class="bg-dark-surface-container rounded-lg border border-dark-outline-variant p-6 sm:p-8 flex flex-col gap-6">
+      <header class="flex flex-col gap-1 text-center">
+        <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">Entrar na sua conta</h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">Vote nos melhores rankings da comunidade e monte suas listas.</p>
+      </header>
+
+      <form class="flex flex-col gap-4">
+        <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-1.5">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface">Email ou Username</span>
+          <div class="relative flex items-center">
+            <span aria-hidden="true" class="material-symbols-outlined text-[18px] text-dark-on-surface-variant absolute left-3.5 pointer-events-none">alternate_email</span>
+            <input type="text" placeholder="voce@exemplo.com ou @usuario" class="w-full pl-10 pr-3.5 py-2.5 rounded bg-dark-surface-container-low border border-dark-outline-variant text-dark-on-surface placeholder:text-dark-on-surface-variant font-body text-body-md focus:border-dark-primary-container focus:ring-1 focus:ring-dark-primary-container focus:outline-none">
+          </div>
+        </label>
+
+        <label data-component-id="input-field-password" data-component-type="input-field" data-component-variant="password" class="flex flex-col gap-1.5">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface">Senha</span>
+            <a href="#" class="font-label text-label-sm text-dark-primary-container hover:underline">Esqueci minha senha</a>
+          </div>
+          <div class="relative flex items-center">
+            <span aria-hidden="true" class="material-symbols-outlined text-[18px] text-dark-on-surface-variant absolute left-3.5 pointer-events-none">lock</span>
+            <input type="password" autocomplete="current-password" placeholder="Sua senha" class="w-full pl-10 pr-10 py-2.5 rounded bg-dark-surface-container-low border border-dark-outline-variant text-dark-on-surface placeholder:text-dark-on-surface-variant font-body text-body-md focus:border-dark-primary-container focus:ring-1 focus:ring-dark-primary-container focus:outline-none">
+            <button type="button" aria-label="Mostrar senha" class="absolute right-3 text-dark-on-surface-variant hover:text-dark-on-surface">
+              <span class="material-symbols-outlined text-[18px]">visibility</span>
+            </button>
+          </div>
+        </label>
+
+        <a href="../home-explorar/HomeExplorar.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="mt-2 w-full inline-flex items-center justify-center px-5 py-2.5 rounded bg-dark-primary-container text-dark-on-primary-container hover:opacity-90 transition-colors duration-state-change">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Entrar</span>
+        </a>
+      </form>
+
+      <footer class="pt-4 border-t border-dark-outline-variant text-center">
+        <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">
+          Ainda não tem conta? <a href="../cadastro/Cadastro.html" class="font-label text-label-lg text-dark-primary-container hover:underline">Cadastre-se</a>
+        </p>
+      </footer>
+    </section>
+  </main>
+
+
+
+</body></html>

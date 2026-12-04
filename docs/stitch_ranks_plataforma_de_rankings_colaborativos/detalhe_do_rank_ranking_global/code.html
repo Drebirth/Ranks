@@ -1,0 +1,573 @@
+<!DOCTYPE html><html lang="pt-BR" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Melhores Filmes de Ficção Científica — Ranks</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'gold': '#F59E0B',
+        'on-gold': '#161C23',
+        'silver': '#CBD5E1',
+        'on-silver': '#161C23',
+        'bronze': '#E08E45',
+        'on-bronze': '#161C23',
+        'warning': '#F59E0B',
+        'on-warning': '#161C23',
+        'warning-container': '#3B2606',
+        'on-warning-container': '#FDE68A',
+        'success': '#4EDEA3',
+        'on-success': '#003824',
+        'dark-primary': '#FFB4AB',
+        'dark-on-primary': '#690004',
+        'dark-primary-container': '#FF6154',
+        'dark-on-primary-container': '#410002',
+        'dark-secondary': '#FFB4AB',
+        'dark-on-secondary': '#5B1A15',
+        'dark-secondary-container': '#7B322B',
+        'dark-on-secondary-container': '#FFDAD5',
+        'dark-tertiary': '#4EDEA3',
+        'dark-on-tertiary': '#003824',
+        'dark-tertiary-container': '#00AB76',
+        'dark-on-tertiary-container': '#002113',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0E141A',
+        'dark-on-background': '#DDE3EC',
+        'dark-surface': '#0E141A',
+        'dark-surface-dim': '#090F15',
+        'dark-surface-bright': '#343A41',
+        'dark-surface-container-lowest': '#090F15',
+        'dark-surface-container-low': '#161C23',
+        'dark-surface-container': '#1A2027',
+        'dark-surface-container-high': '#242A32',
+        'dark-surface-container-highest': '#2F353D',
+        'dark-on-surface': '#DDE3EC',
+        'dark-surface-variant': '#2F353D',
+        'dark-on-surface-variant': '#A6ACB5',
+        'dark-outline': '#787E85',
+        'dark-outline-variant': '#2F353D',
+        'dark-inverse-surface': '#DDE3EC',
+        'dark-inverse-on-surface': '#161C23',
+        'dark-inverse-primary': '#B22A24',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Crimson Pro"', 'sans-serif'],
+        'headline': ['"Commissioner"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '52px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['36px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-lg': ['18px', { lineHeight: '22px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@600;700&amp;family=Commissioner:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- App Header Shell -->
+  <header class="sticky top-0 z-30 bg-dark-surface-container-low border-b border-dark-outline-variant">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="../home-explorar/HomeExplorar.html" class="flex items-center gap-2.5 shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-dark-primary rounded">
+        <span class="w-8 h-8 rounded bg-dark-primary-container text-dark-on-primary-container flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">leaderboard</span>
+        </span>
+        <span data-design-text-token="headline-lg" class="font-display text-headline-lg text-dark-on-surface tracking-tight">Ranks</span>
+      </a>
+
+      <div class="hidden md:block flex-1 max-w-md">
+        <label data-component-id="input-field-search" data-component-type="input-field" data-component-variant="search" class="relative flex items-center">
+          <span class="sr-only">Buscar ranks, categorias ou criadores</span>
+          <span aria-hidden="true" class="material-symbols-outlined text-[18px] text-dark-on-surface-variant absolute left-3.5 pointer-events-none">search</span>
+          <input type="search" placeholder="Buscar ranks, filmes, games, criadores..." class="w-full pl-10 pr-4 py-2 rounded-full bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface placeholder:text-dark-on-surface-variant font-body text-body-md focus:border-dark-primary-container focus:ring-1 focus:ring-dark-primary-container focus:outline-none">
+        </label>
+      </div>
+
+      <div class="flex items-center gap-3 shrink-0">
+        <a href="../criar-rank/CriarRank.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded bg-dark-primary-container text-dark-on-primary-container hover:opacity-90 transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Criar Rank</span>
+        </a>
+
+        <a href="../perfil-usuario/PerfilUsuario.html" class="flex items-center gap-2.5 pl-2 pr-3 py-1 rounded-full bg-dark-surface-container border border-dark-outline-variant hover:border-dark-outline transition-colors duration-state-change">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDhrwR7aq6mzNSJjtqkw4hh3y6LghLMmzteyflFfPVecBw6lYQL1GpgJFUpXJBlX4czgU4VkFmOcbtPXCqVbdhUoEKtcCjyGwbQ0YKIlBD9z0MB0XMWoORxKmf-2YCg37s6ox_A8pzUYTP7-udxWrnQm2S5P5PiBav3Xv-1I6R_JrSWWRkG-xjdFXRk3QE84ni5amJexZS2AC5afTrNRnx4ZwcoTp6GjmJ3Gzf9CyHQ1o6EsKPQ" alt="Avatar de Lucas Almeida" class="w-7 h-7 rounded-full object-cover">
+          <span data-design-text-token="label-md" class="hidden sm:inline font-label text-label-md text-dark-on-surface">@lucas_frame</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col gap-8">
+
+    <!-- Rank Hero Banner -->
+    <section class="relative rounded-lg overflow-hidden border border-dark-outline-variant bg-dark-surface-container">
+      <div class="relative h-56 sm:h-72 w-full">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrBR0HyK_KEekjK8pRKxM0QqOB8Yh_SU97L0fM4XXCQ3WvAYs6wXLiQl1Rkuo0K03m54iIFOt1wIepaZ8XblBlx0NXlTnFoNaG1Tx-ErmuiBXyAuEiMRETLZzRkiyr_R4r9EIw5YR_zrQ3SJaRHPIHn0CerVWh0ILR-TFPkbL2YzLGMVRnMvhvO8QD5wGzmCPh7pyfisaCDV0lscKL__aBZQvRVdzmbba6PctYWxSAK9BPMsDDM8Uj182YBH4g" alt="Capa do Rank Melhores Filmes de Ficção Científica do Século XXI" class="w-full h-full object-cover">
+        <div class="absolute inset-0 bg-gradient-to-t from-dark-surface-dim via-dark-surface-dim/75 to-transparent"></div>
+      </div>
+
+      <div class="relative px-6 pb-6 -mt-24 sm:-mt-28 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <div class="flex flex-col gap-3 max-w-3xl">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <span data-design-text-token="label-sm" class="px-3 py-1 rounded-full bg-dark-primary-container text-dark-on-primary-container font-label text-label-sm">Filmes</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant tabular-nums">1.284 participantes · 42 itens no pool</span>
+          </div>
+
+          <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile sm:text-display-lg text-dark-on-surface text-balance">
+            Melhores Filmes de Ficção Científica do Século XXI
+          </h1>
+
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-dark-on-surface-variant text-pretty">
+            De Duna a A Chegada: os marcos da ficção científica lançados a partir de 2001 que redefiniram o gênero no cinema moderno.
+          </p>
+
+          <div class="flex items-center gap-3 pt-1">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrD7vXMhOzMLIqUc9cz8KR9iVv1Ob1LQXR3n--IKmiFZXxGRbqSYLYmSJ6K7a3C75FDWep6sHHHvOgmxX_DcSDND0FAnyRmfkAgskMXlWJK71ydsCCNEBHkwepMVQytvHQZnrTYO3dzSpVN-PD4C6BeVGhatJbtOKHkPqY98sPfHdKvnF54H9dUVFEiQgreZcQFl-AReoem8cTHF4NdPe48vL1NBoHOo4-1yE5Ue0vhogHGHA9GXjg" alt="Avatar de Camila Mendes" class="w-7 h-7 rounded-full object-cover border border-dark-outline-variant">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">
+              Criado por <strong class="text-dark-on-surface font-semibold">@camila_cine</strong>
+            </span>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 shrink-0">
+          <button data-component-id="button-like" data-component-type="button" data-component-variant="secondary" type="button" aria-pressed="false" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-dark-surface-container-high text-dark-on-surface border border-dark-outline-variant hover:border-dark-primary-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px] text-dark-primary-container" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">favorite</span>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">619</span>
+          </button>
+
+          <a href="../meu-ranking/MeuRanking.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-dark-primary-container text-dark-on-primary-container hover:opacity-90 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">format_list_numbered</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Montar Meu Ranking</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Navigation Tabs -->
+    <section data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="flex flex-col gap-6">
+      <div role="tablist" aria-label="Seções do Rank" class="flex items-center gap-6 border-b border-dark-outline-variant overflow-x-auto">
+        <button role="tab" id="tab-global" aria-selected="true" aria-controls="panel-global" tabindex="0" class="shrink-0 pb-3 border-b-2 border-dark-primary-container text-dark-on-surface">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Ranking Global</span>
+        </button>
+        <a href="../meu-ranking/MeuRanking.html" role="tab" id="tab-meu" aria-selected="false" aria-controls="panel-meu" tabindex="-1" class="shrink-0 pb-3 border-b-2 border-transparent text-dark-on-surface-variant hover:text-dark-on-surface">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Meu Ranking</span>
+        </a>
+        <button role="tab" id="tab-comunidade" aria-selected="false" aria-controls="panel-comunidade" tabindex="-1" class="shrink-0 pb-3 border-b-2 border-transparent text-dark-on-surface-variant hover:text-dark-on-surface">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Comunidade (1.284)</span>
+        </button>
+        <button role="tab" id="tab-comentarios" aria-selected="false" aria-controls="panel-comentarios" tabindex="-1" class="shrink-0 pb-3 border-b-2 border-transparent text-dark-on-surface-variant hover:text-dark-on-surface">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Comentários (94)</span>
+        </button>
+      </div>
+
+      <!-- Active Tab Panel: Ranking Global -->
+      <div role="tabpanel" id="panel-global" aria-labelledby="tab-global" tabindex="0" class="flex flex-col gap-8">
+
+        <!-- Top 3 Podium -->
+        <div class="flex flex-col gap-4">
+          <div class="flex items-center justify-between">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">Pódio da Comunidade</h2>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant">Calculado por pontuação ponderada</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+
+            <!-- #2 Silver (Left on desktop, second visually or ordered #1 #2 #3) -> Let's keep #1, #2, #3 clear reading order with #1 elevated! -->
+            <!-- #1 Gold -->
+            <article class="bg-dark-surface-container rounded-lg border border-gold p-5 flex flex-col gap-4 h-full">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="display-md" class="font-display text-display-md text-gold tabular-nums">#1</span>
+                <span data-design-text-token="mono-md" class="px-2.5 py-1 rounded-full bg-gold text-on-gold font-mono text-mono-md tabular-nums">96,4 pts</span>
+              </div>
+              <div class="flex items-center gap-4">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBKHXpKMbsgG9fB6yBWXc1m3k2JkVopKVS_Ao9bj7McxfpT0pMdeyfHJmLRQh0vesgil0N-ccIA1MmA9XAeYxsD_cn0V_svJOeqlR1IvgTdQH8MBsgYiH0FsqRNSJHJH6iKplFPj_Ubv1lnE-oYHi5NTsUtL3DDlWDz9pUpYD5JQ7C4qR-mvJXP9t0fYnaeCOKyJj_-o44i61IUR2AZeg8Jtg3j-PfhpbFWf2hyOXhCrro" alt="Pôster de Duna: Parte Dois" class="w-20 h-28 rounded object-cover shrink-0 border border-dark-outline-variant">
+                <div class="flex flex-col gap-1.5">
+                  <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-dark-on-surface">Duna: Parte Dois (2024)</h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant tabular-nums">Posição média: 1,4</p>
+                  <p data-design-text-token="label-md" class="font-label text-label-md text-dark-tertiary tabular-nums">1.102 votos</p>
+                </div>
+              </div>
+            </article>
+
+            <!-- #2 Silver -->
+            <article class="bg-dark-surface-container rounded-lg border border-dark-outline-variant p-5 flex flex-col gap-4 h-full">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="display-md" class="font-display text-display-md text-silver tabular-nums">#2</span>
+                <span data-design-text-token="mono-md" class="px-2.5 py-1 rounded-full bg-silver text-on-silver font-mono text-mono-md tabular-nums">92,1 pts</span>
+              </div>
+              <div class="flex items-center gap-4">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrC48w7OuyYf9rZ-1Z3Igp0kn2tK1bHaSfvUg5lTgBv_FbgoNZOyA4bWNoWOveK4iu5r1xo-HuK7uMySiSyWZ0J8J6gGwTTcszDIAkNkLU04elOP9palfi8WBe7rkm1_zyWTD9iG5xknv3sOi-0uwBdJ_BP5d765zPrwQ4ldRce9iQKph7rWs3Cf3M29yadZQ0A5jJqMryvUch27sbf1WqbqCudnidatM54soX1PVK6fRORU0QPFOoupQ1A" alt="Pôster de Interestelar" class="w-20 h-28 rounded object-cover shrink-0 border border-dark-outline-variant">
+                <div class="flex flex-col gap-1.5">
+                  <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-dark-on-surface">Interestelar (2014)</h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant tabular-nums">Posição média: 2,1</p>
+                  <p data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant tabular-nums">1.240 votos</p>
+                </div>
+              </div>
+            </article>
+
+            <!-- #3 Bronze -->
+            <article class="bg-dark-surface-container rounded-lg border border-dark-outline-variant p-5 flex flex-col gap-4 h-full">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="display-md" class="font-display text-display-md text-bronze tabular-nums">#3</span>
+                <span data-design-text-token="mono-md" class="px-2.5 py-1 rounded-full bg-bronze text-on-bronze font-mono text-mono-md tabular-nums">89,7 pts</span>
+              </div>
+              <div class="flex items-center gap-4">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrB1R2YlwCX0I6PMl38oJXFg380Sb3NZFWbPNt0ouknioYdDHBIETE7MyONuibQm3nIS3FvAOvuai_lQw6cppqka8trtJC7NfGPESyWruB1pIl99KSWMpbg3NB-PkpgAQp0kh9bz2-nvJuITTPaEUYP2Q2mweV1uDJP93twGvNaUOE_EGayG1KgYadddk-EwSCpg7_aR3ZJGafArZEEqV5D5GEbQKwXl_7YXqrig6fvayBiPdI2g" alt="Pôster de A Chegada" class="w-20 h-28 rounded object-cover shrink-0 border border-dark-outline-variant">
+                <div class="flex flex-col gap-1.5">
+                  <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-dark-on-surface">A Chegada (2016)</h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant tabular-nums">Posição média: 2,8</p>
+                  <p data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant tabular-nums">986 votos</p>
+                </div>
+              </div>
+            </article>
+
+          </div>
+        </div>
+
+        <!-- Ranked List (#4+) + Add Item to Pool CTA -->
+        <div class="flex flex-col gap-4">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">Classificação Completa</h2>
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded bg-dark-surface-container-high text-dark-on-surface border border-dark-outline-variant hover:bg-dark-surface-container-highest transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Adicionar item ao pool</span>
+            </button>
+          </div>
+
+          <div class="bg-dark-surface-container rounded-md border border-dark-outline-variant divide-y divide-dark-outline-variant">
+
+            <!-- Row #4 -->
+            <div class="p-4 flex items-center justify-between gap-4 hover:bg-dark-surface-container-high transition-colors duration-state-change">
+              <div class="flex items-center gap-4 min-w-0">
+                <span data-design-text-token="mono-lg" class="w-10 text-center font-mono text-mono-lg text-dark-on-surface-variant tabular-nums shrink-0">#4</span>
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCYeK3ZqDCsahYe3ank3abXzcsgQ5fqZPJCE1RQA8j3Gk_Pw5Drl0IpMIWg3N13HPSaM--4Hjwq_AzqfPCHOyedaCVBzm4De31wsxhOBOwdzX4IpQxSDkrmR1On7WM-JrfLYuf5UL_mFqy9QTFhja5ifRYTlJDPmAe3TRD3FlYMc6egZkzkuP6QzaFboOHZ_5YWJf97uFGRmAHVpg0HebBFETtUY6UjQ8E_u5oBIgXVCX-cXqUx-UfJ0KlQ" alt="Blade Runner 2049" class="w-12 h-16 rounded-sm object-cover shrink-0 border border-dark-outline-variant">
+                <div class="min-w-0">
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Blade Runner 2049 (2017)</h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">Denis Villeneuve</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-6 shrink-0">
+                <div class="hidden sm:flex flex-col items-end">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Posição média</span>
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-on-surface tabular-nums">3,6</span>
+                </div>
+                <div class="hidden sm:flex flex-col items-end">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Votos</span>
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-on-surface tabular-nums">912</span>
+                </div>
+                <div class="flex flex-col items-end min-w-[76px]">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Global</span>
+                  <span data-design-text-token="mono-lg" class="font-mono text-mono-lg text-dark-primary-container tabular-nums">86,3</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Row #5 -->
+            <div class="p-4 flex items-center justify-between gap-4 hover:bg-dark-surface-container-high transition-colors duration-state-change">
+              <div class="flex items-center gap-4 min-w-0">
+                <span data-design-text-token="mono-lg" class="w-10 text-center font-mono text-mono-lg text-dark-on-surface-variant tabular-nums shrink-0">#5</span>
+                <div class="w-12 h-16 rounded-sm bg-dark-surface-container-highest border border-dark-outline-variant flex items-center justify-center text-dark-on-surface-variant shrink-0">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">movie</span>
+                </div>
+                <div class="min-w-0">
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Ex Machina: Instinto Artificial (2014)</h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">Alex Garland</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-6 shrink-0">
+                <div class="hidden sm:flex flex-col items-end">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Posição média</span>
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-on-surface tabular-nums">4,5</span>
+                </div>
+                <div class="hidden sm:flex flex-col items-end">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Votos</span>
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-on-surface tabular-nums">745</span>
+                </div>
+                <div class="flex flex-col items-end min-w-[76px]">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Global</span>
+                  <span data-design-text-token="mono-lg" class="font-mono text-mono-lg text-dark-primary-container tabular-nums">81,9</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Row #6 -->
+            <div class="p-4 flex items-center justify-between gap-4 hover:bg-dark-surface-container-high transition-colors duration-state-change">
+              <div class="flex items-center gap-4 min-w-0">
+                <span data-design-text-token="mono-lg" class="w-10 text-center font-mono text-mono-lg text-dark-on-surface-variant tabular-nums shrink-0">#6</span>
+                <div class="w-12 h-16 rounded-sm bg-dark-surface-container-highest border border-dark-outline-variant flex items-center justify-center text-dark-on-surface-variant shrink-0">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">movie</span>
+                </div>
+                <div class="min-w-0">
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Tudo em Todo o Lugar ao Mesmo Tempo (2022)</h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">Daniel Kwan &amp; Daniel Scheinert</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-6 shrink-0">
+                <div class="hidden sm:flex flex-col items-end">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Posição média</span>
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-on-surface tabular-nums">5,1</span>
+                </div>
+                <div class="hidden sm:flex flex-col items-end">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Votos</span>
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-on-surface tabular-nums">820</span>
+                </div>
+                <div class="flex flex-col items-end min-w-[76px]">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Global</span>
+                  <span data-design-text-token="mono-lg" class="font-mono text-mono-lg text-dark-primary-container tabular-nums">79,4</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Row #7 -->
+            <div class="p-4 flex items-center justify-between gap-4 hover:bg-dark-surface-container-high transition-colors duration-state-change">
+              <div class="flex items-center gap-4 min-w-0">
+                <span data-design-text-token="mono-lg" class="w-10 text-center font-mono text-mono-lg text-dark-on-surface-variant tabular-nums shrink-0">#7</span>
+                <div class="w-12 h-16 rounded-sm bg-dark-surface-container-highest border border-dark-outline-variant flex items-center justify-center text-dark-on-surface-variant shrink-0">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">movie</span>
+                </div>
+                <div class="min-w-0">
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Mad Max: Estrada da Fúria (2015)</h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">George Miller</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-6 shrink-0">
+                <div class="hidden sm:flex flex-col items-end">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Posição média</span>
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-on-surface tabular-nums">5,4</span>
+                </div>
+                <div class="hidden sm:flex flex-col items-end">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Votos</span>
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-on-surface tabular-nums">890</span>
+                </div>
+                <div class="flex flex-col items-end min-w-[76px]">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Global</span>
+                  <span data-design-text-token="mono-lg" class="font-mono text-mono-lg text-dark-primary-container tabular-nums">77,8</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Hidden Inactive Panels -->
+      <div role="tabpanel" id="panel-meu" aria-labelledby="tab-meu" hidden></div>
+
+      <!-- Tab Panel: Comunidade -->
+      <div role="tabpanel" id="panel-comunidade" aria-labelledby="tab-comunidade" tabindex="0" hidden class="flex flex-col gap-6">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">Rankings da Comunidade</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">Veja o Top 3 e as notas pessoais de quem já votou neste Rank.</p>
+          </div>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant tabular-nums">1.284 participações</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+          <!-- Community Entry 1 -->
+          <article class="bg-dark-surface-container rounded-md border border-dark-outline-variant p-5 flex flex-col gap-4 h-full">
+            <header class="flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDhrwR7aq6mzNSJjtqkw4hh3y6LghLMmzteyflFfPVecBw6lYQL1GpgJFUpXJBlX4czgU4VkFmOcbtPXCqVbdhUoEKtcCjyGwbQ0YKIlBD9z0MB0XMWoORxKmf-2YCg37s6ox_A8pzUYTP7-udxWrnQm2S5P5PiBav3Xv-1I6R_JrSWWRkG-xjdFXRk3QE84ni5amJexZS2AC5afTrNRnx4ZwcoTp6GjmJ3Gzf9CyHQ1o6EsKPQ" alt="Lucas Almeida" class="w-9 h-9 rounded-full object-cover border border-dark-outline-variant">
+                <div>
+                  <p data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Lucas Almeida</p>
+                  <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">@lucas_frame · há 2 horas</p>
+                </div>
+              </div>
+              <span data-design-text-token="label-md" class="inline-flex items-center gap-1 font-label text-label-md text-dark-primary-container tabular-nums">
+                <span class="material-symbols-outlined text-[15px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">favorite</span> 42
+              </span>
+            </header>
+
+            <ol class="flex flex-col gap-2 bg-dark-surface-container-low rounded p-3.5 border border-dark-outline-variant">
+              <li class="flex items-center gap-3">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-gold w-6 tabular-nums">#1</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface">Duna: Parte Dois (2024)</span>
+              </li>
+              <li class="flex items-center gap-3">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-silver w-6 tabular-nums">#2</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface">A Chegada (2016)</span>
+              </li>
+              <li class="flex items-center gap-3">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-bronze w-6 tabular-nums">#3</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface">Interestelar (2014)</span>
+              </li>
+            </ol>
+
+            <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant text-pretty">
+              &#34;Escala épica impecável e design sonoro avassalador no cinema.&#34;
+            </p>
+          </article>
+
+          <!-- Community Entry 2 -->
+          <article class="bg-dark-surface-container rounded-md border border-dark-outline-variant p-5 flex flex-col gap-4 h-full">
+            <header class="flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrD7vXMhOzMLIqUc9cz8KR9iVv1Ob1LQXR3n--IKmiFZXxGRbqSYLYmSJ6K7a3C75FDWep6sHHHvOgmxX_DcSDND0FAnyRmfkAgskMXlWJK71ydsCCNEBHkwepMVQytvHQZnrTYO3dzSpVN-PD4C6BeVGhatJbtOKHkPqY98sPfHdKvnF54H9dUVFEiQgreZcQFl-AReoem8cTHF4NdPe48vL1NBoHOo4-1yE5Ue0vhogHGHA9GXjg" alt="Camila Mendes" class="w-9 h-9 rounded-full object-cover border border-dark-outline-variant">
+                <div>
+                  <p data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Camila Mendes</p>
+                  <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">@camila_cine · há 1 dia</p>
+                </div>
+              </div>
+              <span data-design-text-token="label-md" class="inline-flex items-center gap-1 font-label text-label-md text-dark-primary-container tabular-nums">
+                <span class="material-symbols-outlined text-[15px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">favorite</span> 89
+              </span>
+            </header>
+
+            <ol class="flex flex-col gap-2 bg-dark-surface-container-low rounded p-3.5 border border-dark-outline-variant">
+              <li class="flex items-center gap-3">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-gold w-6 tabular-nums">#1</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface">A Chegada (2016)</span>
+              </li>
+              <li class="flex items-center gap-3">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-silver w-6 tabular-nums">#2</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface">Blade Runner 2049 (2017)</span>
+              </li>
+              <li class="flex items-center gap-3">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-bronze w-6 tabular-nums">#3</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface">Ex Machina (2014)</span>
+              </li>
+            </ol>
+
+            <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant text-pretty">
+              &#34;A Chegada continua sendo a obra de ficção científica mais humana deste século.&#34;
+            </p>
+          </article>
+        </div>
+      </div>
+
+      <!-- Tab Panel: Comentários -->
+      <div role="tabpanel" id="panel-comentarios" aria-labelledby="tab-comentarios" tabindex="0" hidden class="flex flex-col gap-6 max-w-3xl">
+        <form class="bg-dark-surface-container rounded-md border border-dark-outline-variant p-4 flex flex-col gap-3">
+          <label class="flex flex-col gap-1.5">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface">Adicionar comentário</span>
+            <textarea rows="2" placeholder="Comente sobre o pódio, defenda seu #1 ou sugira critérios..." class="w-full px-3.5 py-2.5 rounded bg-dark-surface-container-low border border-dark-outline-variant text-dark-on-surface placeholder:text-dark-on-surface-variant font-body text-body-md focus:border-dark-primary-container focus:ring-1 focus:ring-dark-primary-container focus:outline-none"></textarea>
+          </label>
+          <div class="flex justify-end">
+            <button type="button" class="px-4 py-2 rounded bg-dark-primary-container text-dark-on-primary-container hover:opacity-90 font-label text-label-lg">
+              Publicar Comentário
+            </button>
+          </div>
+        </form>
+
+        <div class="flex flex-col gap-4">
+          <article class="bg-dark-surface-container rounded-md border border-dark-outline-variant p-4 flex gap-3.5">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrD7vXMhOzMLIqUc9cz8KR9iVv1Ob1LQXR3n--IKmiFZXxGRbqSYLYmSJ6K7a3C75FDWep6sHHHvOgmxX_DcSDND0FAnyRmfkAgskMXlWJK71ydsCCNEBHkwepMVQytvHQZnrTYO3dzSpVN-PD4C6BeVGhatJbtOKHkPqY98sPfHdKvnF54H9dUVFEiQgreZcQFl-AReoem8cTHF4NdPe48vL1NBoHOo4-1yE5Ue0vhogHGHA9GXjg" alt="Camila Mendes" class="w-9 h-9 rounded-full object-cover shrink-0">
+            <div class="flex flex-col gap-1.5 flex-1">
+              <div class="flex items-center justify-between gap-2">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">@camila_cine</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">há 3 horas</span>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant text-pretty">
+                Adicionei &#34;Filhos da Esperança (2006)&#34; ao pool! Quem ainda não colocou no seu ranking vale revisar.
+              </p>
+            </div>
+          </article>
+
+          <article class="bg-dark-surface-container rounded-md border border-dark-outline-variant p-4 flex gap-3.5">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDhrwR7aq6mzNSJjtqkw4hh3y6LghLMmzteyflFfPVecBw6lYQL1GpgJFUpXJBlX4czgU4VkFmOcbtPXCqVbdhUoEKtcCjyGwbQ0YKIlBD9z0MB0XMWoORxKmf-2YCg37s6ox_A8pzUYTP7-udxWrnQm2S5P5PiBav3Xv-1I6R_JrSWWRkG-xjdFXRk3QE84ni5amJexZS2AC5afTrNRnx4ZwcoTp6GjmJ3Gzf9CyHQ1o6EsKPQ" alt="Lucas Almeida" class="w-9 h-9 rounded-full object-cover shrink-0">
+            <div class="flex flex-col gap-1.5 flex-1">
+              <div class="flex items-center justify-between gap-2">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">@lucas_frame</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">há 5 horas</span>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant text-pretty">
+                Denis Villeneuve dominou o Top 4 inteiro da comunidade, impressionante.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    (function () {
+      var tabs = document.querySelectorAll('[role="tab"][aria-controls]');
+      tabs.forEach(function (tab) {
+        if (tab.tagName === 'A') return;
+        tab.addEventListener('click', function () {
+          tabs.forEach(function (t) {
+            t.setAttribute('aria-selected', 'false');
+            t.setAttribute('tabindex', '-1');
+            t.classList.remove('border-dark-primary-container', 'text-dark-on-surface');
+            t.classList.add('border-transparent', 'text-dark-on-surface-variant');
+            var panel = document.getElementById(t.getAttribute('aria-controls'));
+            if (panel) panel.hidden = true;
+          });
+          tab.setAttribute('aria-selected', 'true');
+          tab.setAttribute('tabindex', '0');
+          tab.classList.remove('border-transparent', 'text-dark-on-surface-variant');
+          tab.classList.add('border-dark-primary-container', 'text-dark-on-surface');
+          var activePanel = document.getElementById(tab.getAttribute('aria-controls'));
+          if (activePanel) activePanel.hidden = false;
+        });
+      });
+    })();
+  </script>
+
+
+
+</body></html>

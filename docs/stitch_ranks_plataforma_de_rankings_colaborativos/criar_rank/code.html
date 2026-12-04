@@ -1,0 +1,264 @@
+<!DOCTYPE html><html lang="pt-BR" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Criar Novo Rank — Ranks</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'gold': '#F59E0B',
+        'on-gold': '#161C23',
+        'silver': '#CBD5E1',
+        'on-silver': '#161C23',
+        'bronze': '#E08E45',
+        'on-bronze': '#161C23',
+        'warning': '#F59E0B',
+        'on-warning': '#161C23',
+        'warning-container': '#3B2606',
+        'on-warning-container': '#FDE68A',
+        'success': '#4EDEA3',
+        'on-success': '#003824',
+        'dark-primary': '#FFB4AB',
+        'dark-on-primary': '#690004',
+        'dark-primary-container': '#FF6154',
+        'dark-on-primary-container': '#410002',
+        'dark-secondary': '#FFB4AB',
+        'dark-on-secondary': '#5B1A15',
+        'dark-secondary-container': '#7B322B',
+        'dark-on-secondary-container': '#FFDAD5',
+        'dark-tertiary': '#4EDEA3',
+        'dark-on-tertiary': '#003824',
+        'dark-tertiary-container': '#00AB76',
+        'dark-on-tertiary-container': '#002113',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0E141A',
+        'dark-on-background': '#DDE3EC',
+        'dark-surface': '#0E141A',
+        'dark-surface-dim': '#090F15',
+        'dark-surface-bright': '#343A41',
+        'dark-surface-container-lowest': '#090F15',
+        'dark-surface-container-low': '#161C23',
+        'dark-surface-container': '#1A2027',
+        'dark-surface-container-high': '#242A32',
+        'dark-surface-container-highest': '#2F353D',
+        'dark-on-surface': '#DDE3EC',
+        'dark-surface-variant': '#2F353D',
+        'dark-on-surface-variant': '#A6ACB5',
+        'dark-outline': '#787E85',
+        'dark-outline-variant': '#2F353D',
+        'dark-inverse-surface': '#DDE3EC',
+        'dark-inverse-on-surface': '#161C23',
+        'dark-inverse-primary': '#B22A24',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Crimson Pro"', 'sans-serif'],
+        'headline': ['"Commissioner"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '52px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['36px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-lg': ['18px', { lineHeight: '22px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@600;700&amp;family=Commissioner:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Contextual Header -->
+  <header class="sticky top-0 z-30 bg-dark-surface-container-low border-b border-dark-outline-variant">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <a href="../home-explorar/HomeExplorar.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-dark-surface-container text-dark-on-surface-variant hover:text-dark-on-surface border border-dark-outline-variant transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Voltar</span>
+        </a>
+        <h1 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-dark-on-surface">Criar Novo Rank</h1>
+      </div>
+
+      <a href="../home-explorar/HomeExplorar.html" class="flex items-center gap-2 text-dark-on-surface-variant hover:text-dark-on-surface">
+        <span class="w-7 h-7 rounded bg-dark-primary-container text-dark-on-primary-container flex items-center justify-center">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">leaderboard</span>
+        </span>
+        <span data-design-text-token="title-md" class="font-display text-title-md text-dark-on-surface">Ranks</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <form class="bg-dark-surface-container rounded-lg border border-dark-outline-variant p-6 sm:p-8 flex flex-col gap-8">
+
+      <!-- Category Selection -->
+      <fieldset class="flex flex-col gap-3">
+        <legend data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">1. Escolha a categoria</legend>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" aria-pressed="false" class="px-3.5 py-1.5 rounded-full bg-dark-surface-container-high text-dark-on-surface-variant border border-dark-outline-variant hover:text-dark-on-surface font-label text-label-md">Livros</button>
+          <button type="button" aria-pressed="false" class="px-3.5 py-1.5 rounded-full bg-dark-surface-container-high text-dark-on-surface-variant border border-dark-outline-variant hover:text-dark-on-surface font-label text-label-md">Séries</button>
+          <button type="button" aria-pressed="false" class="px-3.5 py-1.5 rounded-full bg-dark-surface-container-high text-dark-on-surface-variant border border-dark-outline-variant hover:text-dark-on-surface font-label text-label-md">Games</button>
+          <button type="button" aria-pressed="true" class="px-3.5 py-1.5 rounded-full bg-dark-primary-container text-dark-on-primary-container font-label text-label-md">Filmes</button>
+          <button type="button" aria-pressed="false" class="px-3.5 py-1.5 rounded-full bg-dark-surface-container-high text-dark-on-surface-variant border border-dark-outline-variant hover:text-dark-on-surface font-label text-label-md">Animes</button>
+          <button type="button" aria-pressed="false" class="px-3.5 py-1.5 rounded-full bg-dark-surface-container-high text-dark-on-surface-variant border border-dark-outline-variant hover:text-dark-on-surface font-label text-label-md">Músicas</button>
+          <button type="button" aria-pressed="false" class="px-3.5 py-1.5 rounded-full bg-dark-surface-container-high text-dark-on-surface-variant border border-dark-outline-variant hover:text-dark-on-surface font-label text-label-md">Podcasts</button>
+          <button type="button" aria-pressed="false" class="px-3.5 py-1.5 rounded-full bg-dark-surface-container-high text-dark-on-surface-variant border border-dark-outline-variant hover:text-dark-on-surface font-label text-label-md">HQs/Mangás</button>
+          <button type="button" aria-pressed="false" class="px-3.5 py-1.5 rounded-full bg-dark-surface-container-high text-dark-on-surface-variant border border-dark-outline-variant hover:text-dark-on-surface font-label text-label-md">Esportes</button>
+          <button type="button" aria-pressed="false" class="px-3.5 py-1.5 rounded-full bg-dark-surface-container-high text-dark-on-surface-variant border border-dark-outline-variant hover:text-dark-on-surface font-label text-label-md">Comidas</button>
+        </div>
+      </fieldset>
+
+      <!-- Title + Similar Ranks Visual Alert Banner -->
+      <div class="flex flex-col gap-3">
+        <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">2. Título do Rank</span>
+          <input type="text" value="Melhores Filmes de Ficção Científica" placeholder="Ex: Melhores Filmes de Terror da Década" class="w-full px-3.5 py-2.5 rounded bg-dark-surface-container-low border border-dark-outline-variant text-dark-on-surface placeholder:text-dark-on-surface-variant font-body text-body-md focus:border-dark-primary-container focus:ring-1 focus:ring-dark-primary-container focus:outline-none">
+        </label>
+
+        <!-- Similar Ranks Alert Banner -->
+        <div role="status" class="rounded-md bg-warning-container border border-warning p-4 flex items-start gap-3">
+          <span class="material-symbols-outlined text-[20px] text-warning shrink-0 mt-0.5" aria-hidden="true">warning</span>
+          <div class="flex flex-col gap-2">
+            <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-warning-container">
+              Ranks parecidos já existentes
+            </p>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-warning-container">
+              Talvez você queira participar de um ranking já ativo antes de criar um novo:
+            </p>
+            <div class="flex flex-wrap gap-2 pt-1">
+              <a href="../rank-detalhe/RankDetalhe.html" class="inline-flex items-center gap-1.5 px-3 py-1 rounded bg-dark-surface-container-low border border-dark-outline-variant text-dark-on-surface hover:border-warning font-label text-label-md">
+                <span>Melhores Filmes de Ficção Científica do Século XXI (1.284 votos)</span>
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">open_in_new</span>
+              </a>
+              <a href="../rank-detalhe/RankDetalhe.html" class="inline-flex items-center gap-1.5 px-3 py-1 rounded bg-dark-surface-container-low border border-dark-outline-variant text-dark-on-surface hover:border-warning font-label text-label-md">
+                <span>Clássicos Sci-Fi dos Anos 80 e 90 (412 votos)</span>
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">open_in_new</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Description -->
+      <label class="flex flex-col gap-1.5">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">3. Descrição e critérios</span>
+        <textarea rows="3" placeholder="Explique o recorte deste ranking para orientar quem for votar..." class="w-full px-3.5 py-2.5 rounded bg-dark-surface-container-low border border-dark-outline-variant text-dark-on-surface placeholder:text-dark-on-surface-variant font-body text-body-md focus:border-dark-primary-container focus:ring-1 focus:ring-dark-primary-container focus:outline-none">Ranking focado em obras que marcaram o gênero pela direção, roteiro e impacto visual.</textarea>
+      </label>
+
+      <!-- Cover Dropzone or URL -->
+      <div class="flex flex-col gap-3">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">4. Capa do Rank</span>
+        <div class="rounded-md border border-dashed border-dark-outline bg-dark-surface-container-low p-6 flex flex-col items-center justify-center text-center gap-2">
+          <span class="material-symbols-outlined text-[32px] text-dark-on-surface-variant" aria-hidden="true">cloud_upload</span>
+          <p data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Arraste uma imagem 16:9 ou clique para enviar</p>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">PNG, JPG ou WebP até 5 MB</p>
+        </div>
+        <label class="flex flex-col gap-1.5">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant">Ou cole a URL da imagem</span>
+          <input type="url" placeholder="https://..." class="w-full px-3.5 py-2 rounded bg-dark-surface-container-low border border-dark-outline-variant text-dark-on-surface placeholder:text-dark-on-surface-variant font-body text-body-md focus:border-dark-primary-container focus:ring-1 focus:ring-dark-primary-container focus:outline-none">
+        </label>
+      </div>
+
+      <!-- Initial Items Section -->
+      <div class="flex flex-col gap-3">
+        <div class="flex items-center justify-between">
+          <div>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">5. Itens iniciais no pool</span>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">Adicione pelo menos 3 sugestões para iniciar a votação.</p>
+          </div>
+        </div>
+
+        <div class="flex gap-2">
+          <input type="text" placeholder="Nome do item (ex: Blade Runner 2049)" class="flex-1 px-3.5 py-2 rounded bg-dark-surface-container-low border border-dark-outline-variant text-dark-on-surface placeholder:text-dark-on-surface-variant font-body text-body-md focus:border-dark-primary-container focus:ring-1 focus:ring-dark-primary-container focus:outline-none">
+          <button type="button" class="px-4 py-2 rounded bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface hover:border-dark-outline font-label text-label-lg">
+            Adicionar
+          </button>
+        </div>
+
+        <div class="flex flex-wrap gap-2 pt-1">
+          <span data-component-id="chip-input" data-component-type="chip" data-component-variant="input" class="inline-flex items-center gap-2 pl-3 pr-2 py-1 rounded-full bg-dark-surface-container-highest text-dark-on-surface border border-dark-outline-variant">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Duna: Parte Dois</span>
+            <button type="button" aria-label="Remover Duna: Parte Dois" class="text-dark-on-surface-variant hover:text-dark-on-surface"><span class="material-symbols-outlined text-[16px]">close</span></button>
+          </span>
+          <span data-component-id="chip-input" data-component-type="chip" data-component-variant="input" class="inline-flex items-center gap-2 pl-3 pr-2 py-1 rounded-full bg-dark-surface-container-highest text-dark-on-surface border border-dark-outline-variant">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Interestelar</span>
+            <button type="button" aria-label="Remover Interestelar" class="text-dark-on-surface-variant hover:text-dark-on-surface"><span class="material-symbols-outlined text-[16px]">close</span></button>
+          </span>
+          <span data-component-id="chip-input" data-component-type="chip" data-component-variant="input" class="inline-flex items-center gap-2 pl-3 pr-2 py-1 rounded-full bg-dark-surface-container-highest text-dark-on-surface border border-dark-outline-variant">
+            <span data-design-text-token="label-md" class="font-label text-label-md">A Chegada</span>
+            <button type="button" aria-label="Remover A Chegada" class="text-dark-on-surface-variant hover:text-dark-on-surface"><span class="material-symbols-outlined text-[16px]">close</span></button>
+          </span>
+        </div>
+      </div>
+
+      <!-- Submit Row -->
+      <div class="pt-4 border-t border-dark-outline-variant flex items-center justify-end gap-3">
+        <a href="../home-explorar/HomeExplorar.html" class="px-4 py-2.5 rounded text-dark-on-surface-variant hover:text-dark-on-surface font-label text-label-lg">Cancelar</a>
+        <a href="../rank-detalhe/RankDetalhe.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded bg-dark-primary-container text-dark-on-primary-container hover:opacity-90 transition-colors duration-state-change">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Publicar Rank</span>
+        </a>
+      </div>
+
+    </form>
+  </main>
+
+
+
+</body></html>
