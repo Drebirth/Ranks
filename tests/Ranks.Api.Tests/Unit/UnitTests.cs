@@ -1,4 +1,8 @@
+using Microsoft.Data.Sqlite;
+using Microsoft.EntityFrameworkCore;
+using Npgsql;
 using Ranks.Api.Common;
+using Ranks.Api.Data;
 
 namespace Ranks.Api.Tests.Unit;
 
@@ -138,5 +142,40 @@ public class RankingEngineTests
         var result = RankingEngine.Compact([(a, 1), (c, 4), (b, 2)]);
 
         Assert.Equal([(a, 1), (b, 2), (c, 3)], result);
+    }
+}
+
+public class DbProviderSupportTests
+{
+    [Fact]
+    public void IsUniqueViolation_IdentificaErroDeUnicidadeSqliteEPostgres()
+    {
+        var sqliteUnique = new DbUpdateException("unique", new SqliteException("constraint", 19));
+        var sqliteOther = new DbUpdateException("busy", new SqliteException("busy", 5));
+        var postgresUnique = new DbUpdateException("unique",
+            new PostgresException("duplicate key", "ERROR", "ERROR", PostgresErrorCodes.UniqueViolation));
+        var postgresOther = new DbUpdateException("other",
+            new PostgresException("syntax error", "ERROR", "ERROR", PostgresErrorCodes.SyntaxError));
+        var generic = new DbUpdateException("generic", new InvalidOperationException("boom"));
+
+        Assert.True(sqliteUnique.IsUniqueViolation());
+        Assert.False(sqliteOther.IsUniqueViolation());
+        Assert.True(postgresUnique.IsUniqueViolation());
+        Assert.False(postgresOther.IsUniqueViolation());
+        Assert.False(generic.IsUniqueViolation());
+    }
+
+    [Fact]
+    public void PostgresAppDbContext_PossuiMigrationsRegistradas()
+    {
+        var options = new DbContextOptionsBuilder<PostgresAppDbContext>()
+            .UseNpgsql("Host=localhost;Database=ranks;Username=postgres;Password=postgres")
+            .Options;
+
+        using var db = new PostgresAppDbContext(options);
+        var migrations = db.Database.GetMigrations().ToList();
+
+        Assert.NotEmpty(migrations);
+        Assert.Contains(migrations, m => m.EndsWith("InitialCreatePostgres", StringComparison.Ordinal));
     }
 }

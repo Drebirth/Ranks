@@ -1,5 +1,6 @@
 using System.Text;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
@@ -19,9 +20,32 @@ builder.Services.Configure<ScoringOptions>(builder.Configuration.GetSection(Scor
 builder.Services.Configure<SimilarityOptions>(builder.Configuration.GetSection(SimilarityOptions.Section));
 builder.Services.Configure<UploadOptions>(builder.Configuration.GetSection(UploadOptions.Section));
 
-// Persistência
-builder.Services.AddDbContext<AppDbContext>((sp, options) =>
-    options.UseSqlite(sp.GetRequiredService<IConfiguration>().GetConnectionString("Default") ?? "Data Source=ranks.db"));
+// Persistência (SQLite local por padrão; PostgreSQL/Npgsql configurável via Database:Provider)
+var databaseProvider = builder.Configuration["Database:Provider"]?.Trim();
+if (string.IsNullOrEmpty(databaseProvider) || databaseProvider.Equals("Sqlite", StringComparison.OrdinalIgnoreCase))
+{
+    builder.Services.AddDbContext<AppDbContext>((sp, options) =>
+        options.UseSqlite(sp.GetRequiredService<IConfiguration>().GetConnectionString("Default") ?? "Data Source=ranks.db"));
+}
+else if (databaseProvider.Equals("PostgreSql", StringComparison.OrdinalIgnoreCase)
+         || databaseProvider.Equals("Postgres", StringComparison.OrdinalIgnoreCase)
+         || databaseProvider.Equals("Npgsql", StringComparison.OrdinalIgnoreCase))
+{
+    builder.Services.AddDbContext<PostgresAppDbContext>((sp, options) =>
+    {
+        var cs = sp.GetRequiredService<IConfiguration>().GetConnectionString("Default");
+        if (string.IsNullOrWhiteSpace(cs))
+            throw new InvalidOperationException("Configure 'ConnectionStrings:Default' para o provedor PostgreSql.");
+
+        options.UseNpgsql(cs);
+    });
+    builder.Services.AddScoped<AppDbContext>(sp => sp.GetRequiredService<PostgresAppDbContext>());
+}
+else
+{
+    throw new InvalidOperationException(
+        $"Provedor de banco não suportado: '{databaseProvider}'. Use 'Sqlite' ou 'PostgreSql'.");
+}
 
 builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
 builder.Services.AddScoped<IUserRepository, UserRepository>();
@@ -74,11 +98,32 @@ builder.Services.AddOptions<JwtBearerOptions>(JwtBearerDefaults.AuthenticationSc
 builder.Services.AddAuthorization();
 
 // API
+var configuredOrigins = (builder.Configuration["Cors:AllowedOrigins"] ?? string.Empty)
+    .Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+
 builder.Services.AddCors(options =>
+{
     options.AddPolicy("DevFrontend", policy =>
         policy.WithOrigins("http://localhost:5173", "http://127.0.0.1:5173")
               .AllowAnyHeader()
-              .AllowAnyMethod()));
+              .AllowAnyMethod());
+
+    if (configuredOrigins.Length > 0)
+    {
+        options.AddPolicy("ConfiguredCors", policy =>
+            policy.WithOrigins(configuredOrigins)
+                  .AllowAnyHeader()
+                  .AllowAnyMethod());
+    }
+});
+
+builder.Services.Configure<ForwardedHeadersOptions>(options =>
+{
+    options.ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto;
+    options.KnownIPNetworks.Clear();
+    options.KnownProxies.Clear();
+});
+
 builder.Services.AddControllers();
 builder.Services.AddProblemDetails();
 builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
@@ -88,9 +133,25 @@ var app = builder.Build();
 
 using (var scope = app.Services.CreateScope())
 {
-    scope.ServiceProvider.GetRequiredService<AppDbContext>().Database.Migrate();
+    var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+    var logger = scope.ServiceProvider.GetRequiredService<ILoggerFactory>().CreateLogger("DatabaseMigration");
+    const int maxAttempts = 5;
+    for (var attempt = 1; attempt <= maxAttempts; attempt++)
+    {
+        try
+        {
+            db.Database.Migrate();
+            break;
+        }
+        catch (Exception ex) when (attempt < maxAttempts)
+        {
+            logger.LogWarning(ex, "Falha ao aplicar migrations (tentativa {Attempt}/{MaxAttempts}). Nova tentativa em 2s...", attempt, maxAttempts);
+            Thread.Sleep(TimeSpan.FromSeconds(2));
+        }
+    }
 }
 
+app.UseForwardedHeaders();
 app.UseExceptionHandler();
 app.UseStatusCodePages();
 
@@ -99,7 +160,7 @@ if (app.Environment.IsDevelopment())
     app.MapOpenApi();
     app.MapScalarApiReference(); // /scalar/v1
 }
-else
+else if (app.Configuration.GetValue("HttpsRedirection:Enabled", true))
 {
     app.UseHttpsRedirection();
 }
@@ -109,8 +170,16 @@ if (app.Environment.IsDevelopment())
 {
     app.UseCors("DevFrontend");
 }
+else if (configuredOrigins.Length > 0)
+{
+    app.UseCors("ConfiguredCors");
+}
 app.UseAuthentication();
 app.UseAuthorization();
+app.MapGet("/health", async (AppDbContext db, CancellationToken ct) =>
+    await db.Database.CanConnectAsync(ct)
+        ? Results.Ok(new { status = "healthy" })
+        : Results.StatusCode(StatusCodes.Status503ServiceUnavailable)).AllowAnonymous();
 app.MapControllers();
 
 app.Run();

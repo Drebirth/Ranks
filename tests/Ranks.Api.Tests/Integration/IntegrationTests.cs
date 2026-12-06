@@ -373,3 +373,16 @@ public class UploadTests : IntegrationTestBase
         Assert.Equal(HttpStatusCode.BadRequest, (await alice.Client.PostAsync("/api/uploads", Form(big, "grande.png"))).StatusCode);
     }
 }
+
+public class HealthCheckTests : IntegrationTestBase
+{
+    [Fact]
+    public async Task Health_Retorna200Healthy()
+    {
+        var response = await Anonymous.GetAsync("/health");
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+
+        var body = await ReadAsync(response);
+        Assert.Equal("healthy", body.GetProperty("status").GetString());
+    }
+}

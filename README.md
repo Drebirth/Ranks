@@ -94,6 +94,30 @@ npm test --prefix src/Ranks.Web
 
 ---
 
+## Deploy com Docker Compose (VPS + Traefik + PostgreSQL)
+
+O repositório inclui [`docker-compose.yml`](docker-compose.yml) com os serviços `db` (`postgres:17-alpine`), `api` (`.NET 10`) e `frontend` (`React` servido por `Nginx` com proxy de `/api/` e `/uploads/` para a API e roteamento via **Traefik**).
+
+### Variáveis de Ambiente
+As variáveis são lidas diretamente do ambiente da VPS (sem necessidade de arquivo `.env`, embora um `.env` local também funcione). Consulte a lista completa em [`.env.example`](.env.example).
+
+**Obrigatórias:**
+- `POSTGRES_USER`: usuário do PostgreSQL (evite `;` na senha)
+- `POSTGRES_PASSWORD`: senha do PostgreSQL
+- `JWT_KEY`: chave de assinatura JWT (mínimo 32 caracteres)
+- `APP_DOMAIN`: domínio público configurado no Traefik (ex.: `ranks.seudominio.com`)
+
+**Principais opcionais:** `POSTGRES_DB` (`ranks`), `TRAEFIK_NETWORK` (`traefik`), `TRAEFIK_ENTRYPOINT` (`websecure`), `TRAEFIK_CERT_RESOLVER` (`letsencrypt`).
+
+### Subir os Containers
+```bash
+docker compose up -d --build
+```
+- As *migrations* específicas de PostgreSQL são aplicadas automaticamente ao iniciar a API.
+- Uploads em `/app/wwwroot/uploads` e dados do PostgreSQL ficam persistidos nos volumes `ranks_uploads` e `ranks_pgdata`.
+
+---
+
 ## Documentação Adicional
 - [Especificação Técnica (docs/SPEC.md)](docs/SPEC.md)
 - [Diretrizes de Engenharia (agentes.md)](agentes.md)
